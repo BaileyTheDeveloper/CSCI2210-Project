@@ -17,6 +17,8 @@ public class GUILogInForm extends javax.swing.JFrame {
      */
     public GUILogInForm() {
         initComponents();
+        BlankEmailLabel.setVisible(false);
+        BlankPasswordLabel.setVisible(false);
     }
 
     /**
@@ -35,6 +37,8 @@ public class GUILogInForm extends javax.swing.JFrame {
         PasswordField = new javax.swing.JPasswordField();
         LoginBtn = new javax.swing.JButton();
         RegisterBtn = new javax.swing.JButton();
+        BlankEmailLabel = new javax.swing.JLabel();
+        BlankPasswordLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -50,9 +54,16 @@ public class GUILogInForm extends javax.swing.JFrame {
         PasswordField.addActionListener(this::PasswordFieldActionPerformed);
 
         LoginBtn.setText("Login");
+        LoginBtn.addActionListener(this::LoginBtnActionPerformed);
 
         RegisterBtn.setText("Register");
         RegisterBtn.addActionListener(this::RegisterBtnActionPerformed);
+
+        BlankEmailLabel.setForeground(new java.awt.Color(255, 0, 0));
+        BlankEmailLabel.setText("Email cannot be blank");
+
+        BlankPasswordLabel.setForeground(new java.awt.Color(255, 0, 0));
+        BlankPasswordLabel.setText("Password cannot be blank");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -69,13 +80,15 @@ public class GUILogInForm extends javax.swing.JFrame {
                             .addComponent(EmailLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(PasswordLabel))
                         .addGap(33, 33, 33)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(BlankEmailLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addComponent(RegisterBtn)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(LoginBtn))
-                            .addComponent(EmailField, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(PasswordField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(EmailField)
+                            .addComponent(PasswordField, javax.swing.GroupLayout.DEFAULT_SIZE, 221, Short.MAX_VALUE)
+                            .addComponent(BlankPasswordLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(53, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -83,11 +96,15 @@ public class GUILogInForm extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(56, 56, 56)
                 .addComponent(LoginLabel)
-                .addGap(47, 47, 47)
+                .addGap(25, 25, 25)
+                .addComponent(BlankEmailLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(EmailLabel)
                     .addComponent(EmailField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(BlankPasswordLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(PasswordLabel)
                     .addComponent(PasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -95,7 +112,7 @@ public class GUILogInForm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(LoginBtn)
                     .addComponent(RegisterBtn))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         pack();
@@ -108,6 +125,21 @@ public class GUILogInForm extends javax.swing.JFrame {
     private void RegisterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_RegisterBtnActionPerformed
+
+    private void LoginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginBtnActionPerformed
+        // TODO add your handling code here:
+        if(EmailField.getText().isBlank()){
+            BlankEmailLabel.setVisible(true);
+        }else{
+            BlankEmailLabel.setVisible(false);
+        }
+        
+        if(PasswordField.getText().isBlank()){
+            BlankPasswordLabel.setVisible(true);
+        }else{
+            BlankPasswordLabel.setVisible(false);
+        }
+    }//GEN-LAST:event_LoginBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -135,6 +167,8 @@ public class GUILogInForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel BlankEmailLabel;
+    private javax.swing.JLabel BlankPasswordLabel;
     private javax.swing.JTextField EmailField;
     private javax.swing.JLabel EmailLabel;
     private javax.swing.JButton LoginBtn;
