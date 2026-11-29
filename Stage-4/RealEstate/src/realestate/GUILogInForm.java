@@ -34,7 +34,7 @@ public class GUILogInForm extends javax.swing.JFrame {
         EmailField = new javax.swing.JTextField();
         PasswordField = new javax.swing.JPasswordField();
         LoginBtn = new javax.swing.JButton();
-        RegisterBrn = new javax.swing.JButton();
+        RegisterBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,8 +51,8 @@ public class GUILogInForm extends javax.swing.JFrame {
 
         LoginBtn.setText("Login");
 
-        RegisterBrn.setText("Register");
-        RegisterBrn.addActionListener(this::RegisterBrnActionPerformed);
+        RegisterBtn.setText("Register");
+        RegisterBtn.addActionListener(this::RegisterBtnActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -71,12 +71,11 @@ public class GUILogInForm extends javax.swing.JFrame {
                         .addGap(33, 33, 33)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(RegisterBrn)
+                                .addComponent(RegisterBtn)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(LoginBtn))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(EmailField)
-                                .addComponent(PasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                            .addComponent(EmailField, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(PasswordField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(53, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -95,7 +94,7 @@ public class GUILogInForm extends javax.swing.JFrame {
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(LoginBtn)
-                    .addComponent(RegisterBrn))
+                    .addComponent(RegisterBtn))
                 .addContainerGap(30, Short.MAX_VALUE))
         );
 
@@ -106,9 +105,9 @@ public class GUILogInForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_PasswordFieldActionPerformed
 
-    private void RegisterBrnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterBrnActionPerformed
+    private void RegisterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_RegisterBrnActionPerformed
+    }//GEN-LAST:event_RegisterBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -142,6 +141,6 @@ public class GUILogInForm extends javax.swing.JFrame {
     private javax.swing.JLabel LoginLabel;
     private javax.swing.JPasswordField PasswordField;
     private javax.swing.JLabel PasswordLabel;
-    private javax.swing.JButton RegisterBrn;
+    private javax.swing.JButton RegisterBtn;
     // End of variables declaration//GEN-END:variables
 }
