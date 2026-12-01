@@ -23,8 +23,9 @@ public class Property {
     }
 
     public boolean removeUnit(String unitId) {
-        if (units.containsKey(unitId)) {
-            units.remove(unitId);
+        Unit unit = getUnit(unitId);
+        if (unit != null) {
+            units.remove(unit.getUnitId());
             return true;
         }
         return false;
@@ -36,6 +37,10 @@ public class Property {
 
     public String getDwellingType() {
         return dwellingType;
+    }
+
+    public void setDwellingType(String dwellingType) {
+        this.dwellingType = dwellingType;
     }
 
     public Unit getUnit(String unitId) {

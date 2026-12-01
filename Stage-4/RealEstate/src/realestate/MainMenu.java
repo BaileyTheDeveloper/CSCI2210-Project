@@ -1,10 +1,12 @@
 import java.util.Scanner;
+import realestate.GuiSession;
+import realestate.GuiPropertyService;
 
 /**
  * Shows the start-up menu: log in, register as an applicant, log out and exit.
  * After a login it opens the menu that matches the user's role.
  */
-public class MainMenu implements Menu {
+public class MainMenu implements Menu, GuiSession {
     private final Scanner scanner;
     private final UserManager userManager;
     private final SessionManager sessionManager;
@@ -82,11 +84,11 @@ public class MainMenu implements Menu {
                 new ApplicantRegistrationMenu(scanner, registrationService).showRegistration();
                 break;
             case 3:
-                logout();
+                logoutFromConsole();
                 break;
             case 4:
                 if (currentSession != null) {
-                    logout();
+                    logoutFromConsole();
                 }
                 System.out.println("Goodbye!");
                 running = false;
@@ -111,7 +113,7 @@ public class MainMenu implements Menu {
         User user = userManager.findUserById(currentSession.getUserId());
         System.out.println("Welcome, " + user.getName() + ".");
         openRoleMenu(user);
-        logout();
+        logoutFromConsole();
     }
 
     private void openRoleMenu(User user) {
@@ -139,12 +141,51 @@ public class MainMenu implements Menu {
         menu.showMenu();
     }
 
-    private void logout() {
+    @Override
+    public GuiSession.LoginResult login(String email, String password) {
+        if (currentSession != null && sessionManager.validateSession(currentSession.getSessionId())) {
+            return GuiSession.LoginResult.ALREADY_LOGGED_IN;
+        }
+
+        UserSession session = loginHandler.executeLogin(email, password);
+        if (session == null) {
+            return GuiSession.LoginResult.INVALID_CREDENTIALS;
+        }
+        User user = userManager.findUserById(session.getUserId());
+        if (!(user instanceof AdminUser)) {
+            if (!logoutHandler.executeLogout(session.getSessionId())) {
+                throw new IllegalStateException("Could not close the unsupported user's session.");
+            }
+            return GuiSession.LoginResult.UNSUPPORTED_ROLE;
+        }
+        currentSession = session;
+        return GuiSession.LoginResult.SUCCESS;
+    }
+
+    @Override
+    public boolean logout() {
         if (currentSession == null || !logoutHandler.executeLogout(currentSession.getSessionId())) {
+            return false;
+        }
+        currentSession = null;
+        return true;
+    }
+
+    @Override
+    public GuiPropertyService properties() {
+        if (currentSession == null || !sessionManager.validateSession(currentSession.getSessionId())
+                || !(userManager.findUserById(currentSession.getUserId()) instanceof AdminUser)) {
+            throw new IllegalStateException("An active admin session is required.");
+        }
+        return new PropertyAdminMenu(scanner, propertyManager, userManager);
+    }
+
+    private void logoutFromConsole() {
+        if (!logout()) {
             System.out.println("There is no active session to log out.");
+            currentSession = null;
         } else {
             System.out.println("You have been logged out.");
         }
-        currentSession = null;
     }
 }

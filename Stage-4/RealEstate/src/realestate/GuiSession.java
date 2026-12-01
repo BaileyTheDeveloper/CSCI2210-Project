@@ -1,0 +1,16 @@
+package realestate;
+
+/**
+ * Connects the GUI to the application's login and logout logic.
+ */
+public interface GuiSession {
+    enum LoginResult {
+        SUCCESS, INVALID_CREDENTIALS, UNSUPPORTED_ROLE, ALREADY_LOGGED_IN
+    }
+
+    LoginResult login(String email, String password);
+
+    boolean logout();
+
+    GuiPropertyService properties();
+}

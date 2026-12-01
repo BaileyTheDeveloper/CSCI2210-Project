@@ -11,6 +11,7 @@ package realestate;
 public class GUILogInForm extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUILogInForm.class.getName());
+    private GuiSession session;
 
     /**
      * Creates new form GUILogInForm
@@ -19,6 +20,11 @@ public class GUILogInForm extends javax.swing.JFrame {
         initComponents();
         BlankEmailLabel.setVisible(false);
         BlankPasswordLabel.setVisible(false);
+    }
+
+    public GUILogInForm(GuiSession session) {
+        this();
+        this.session = java.util.Objects.requireNonNull(session);
     }
 
     /**
@@ -127,17 +133,42 @@ public class GUILogInForm extends javax.swing.JFrame {
     }//GEN-LAST:event_RegisterBtnActionPerformed
 
     private void LoginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginBtnActionPerformed
-        // TODO add your handling code here:
-        if(EmailField.getText().isBlank()){
-            BlankEmailLabel.setVisible(true);
-        }else{
-            BlankEmailLabel.setVisible(false);
-        }
-        
-        if(PasswordField.getText().isBlank()){
-            BlankPasswordLabel.setVisible(true);
-        }else{
-            BlankPasswordLabel.setVisible(false);
+        String email = EmailField.getText();
+        char[] password = PasswordField.getPassword();
+        boolean blankEmail = email.isBlank();
+        boolean blankPassword = new String(password).isBlank();
+        BlankEmailLabel.setVisible(blankEmail);
+        BlankPasswordLabel.setVisible(blankPassword);
+
+        try {
+            if (blankEmail || blankPassword) {
+                return;
+            }
+            if (session == null) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Run the project to connect the login form to the application.");
+                return;
+            }
+            GuiSession.LoginResult result = session.login(email, new String(password));
+            switch (result) {
+                case SUCCESS:
+                    PasswordField.setText("");
+                    new GUIAdminMenu(session, this).setVisible(true);
+                    setVisible(false);
+                    break;
+                case INVALID_CREDENTIALS:
+                    javax.swing.JOptionPane.showMessageDialog(this, "Invalid email or password.");
+                    break;
+                case UNSUPPORTED_ROLE:
+                    javax.swing.JOptionPane.showMessageDialog(this,
+                            "A GUI menu for this account type is not available yet.");
+                    break;
+                case ALREADY_LOGGED_IN:
+                    javax.swing.JOptionPane.showMessageDialog(this, "A user is already logged in.");
+                    break;
+            }
+        } finally {
+            java.util.Arrays.fill(password, '\0');
         }
     }//GEN-LAST:event_LoginBtnActionPerformed
 

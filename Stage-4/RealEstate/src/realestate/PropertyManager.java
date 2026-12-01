@@ -42,6 +42,11 @@ public class PropertyManager {
         return new ArrayList<>(managedProperties.values());
     }
 
+    public boolean removeProperty(String propertyId) {
+        Property property = findProperty(propertyId);
+        return property != null && managedProperties.remove(property.getPropertyId()) != null;
+    }
+
     public List<Property> getPropertiesForOwner(String ownerId) {
         List<Property> results = new ArrayList<>();
         if (ownerId == null) {
