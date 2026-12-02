@@ -8,7 +8,7 @@ import java.util.Objects;
 /**
  * Maintenance menu form. Lets maintenance staff view and update the work orders assigned to them.
  */
-public class GUIMaintenanceMenu extends JFrame {
+public class GuiMaintenanceMenu extends JFrame {
 
     private GuiSession session;
     private GUILogInForm loginForm;
@@ -27,14 +27,14 @@ public class GUIMaintenanceMenu extends JFrame {
     /**
      * No-arg constructor for standalone previewing (matches GUIAdminMenu).
      */
-    public GUIMaintenanceMenu() {
+    public GuiMaintenanceMenu() {
         initComponents();
     }
 
     /**
      * Main constructor called by GUILogInForm upon maintenance staff login.
      */
-    public GUIMaintenanceMenu(GuiSession session, GUILogInForm loginForm,
+    public GuiMaintenanceMenu(GuiSession session, GUILogInForm loginForm,
                               WorkOrderManager workOrderManager, MaintenanceStaff staff) {
         this();
         this.session = Objects.requireNonNull(session);
@@ -240,6 +240,6 @@ public class GUIMaintenanceMenu extends JFrame {
     }
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> new GUIMaintenanceMenu().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new GuiMaintenanceMenu().setVisible(true));
     }
 }

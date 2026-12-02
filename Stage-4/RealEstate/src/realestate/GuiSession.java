@@ -5,7 +5,7 @@ package realestate;
  */
 public interface GuiSession {
     enum LoginResult {
-        SUCCESS, INVALID_CREDENTIALS, UNSUPPORTED_ROLE, ALREADY_LOGGED_IN
+        SUCCESS, MAINTENANCE_SUCCESS, INVALID_CREDENTIALS, UNSUPPORTED_ROLE, ALREADY_LOGGED_IN
     }
 
     LoginResult login(String email, String password);
@@ -13,4 +13,8 @@ public interface GuiSession {
     boolean logout();
 
     GuiPropertyService properties();
+
+    MaintenanceStaff maintenanceStaff();
+
+    WorkOrderManager maintenanceWorkOrders();
 }

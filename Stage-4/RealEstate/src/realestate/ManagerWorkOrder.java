@@ -1,3 +1,5 @@
+package realestate;
+
 public class ManagerWorkOrder extends WorkOrder {
     private double approvedBudget;
     private String assignedContractorId;

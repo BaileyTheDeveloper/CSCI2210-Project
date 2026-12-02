@@ -1,6 +1,6 @@
+package realestate;
+
 import java.util.Scanner;
-import realestate.GuiSession;
-import realestate.GuiPropertyService;
 
 /**
  * Shows the start-up menu: log in, register as an applicant, log out and exit.
@@ -152,14 +152,18 @@ public class MainMenu implements Menu, GuiSession {
             return GuiSession.LoginResult.INVALID_CREDENTIALS;
         }
         User user = userManager.findUserById(session.getUserId());
-        if (!(user instanceof AdminUser)) {
-            if (!logoutHandler.executeLogout(session.getSessionId())) {
-                throw new IllegalStateException("Could not close the unsupported user's session.");
-            }
-            return GuiSession.LoginResult.UNSUPPORTED_ROLE;
+        if (user instanceof AdminUser) {
+            currentSession = session;
+            return GuiSession.LoginResult.SUCCESS;
         }
-        currentSession = session;
-        return GuiSession.LoginResult.SUCCESS;
+        if (user instanceof MaintenanceStaff) {
+            currentSession = session;
+            return GuiSession.LoginResult.MAINTENANCE_SUCCESS;
+        }
+        if (!logoutHandler.executeLogout(session.getSessionId())) {
+            throw new IllegalStateException("Could not close the unsupported user's session.");
+        }
+        return GuiSession.LoginResult.UNSUPPORTED_ROLE;
     }
 
     @Override
@@ -178,6 +182,23 @@ public class MainMenu implements Menu, GuiSession {
             throw new IllegalStateException("An active admin session is required.");
         }
         return new PropertyAdminMenu(scanner, propertyManager, userManager);
+    }
+
+    @Override
+    public MaintenanceStaff maintenanceStaff() {
+        if (currentSession != null && sessionManager.validateSession(currentSession.getSessionId())) {
+            User user = userManager.findUserById(currentSession.getUserId());
+            if (user instanceof MaintenanceStaff) {
+                return (MaintenanceStaff) user;
+            }
+        }
+        throw new IllegalStateException("An active maintenance session is required.");
+    }
+
+    @Override
+    public WorkOrderManager maintenanceWorkOrders() {
+        maintenanceStaff();
+        return workOrderManager;
     }
 
     private void logoutFromConsole() {

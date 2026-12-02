@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Stores the shared identity and account information for application users.
  */

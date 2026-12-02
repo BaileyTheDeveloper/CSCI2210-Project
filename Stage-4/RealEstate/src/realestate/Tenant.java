@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Represents a user who currently rents a unit.
  */

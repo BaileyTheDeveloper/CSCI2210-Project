@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Fills the application with starting accounts, properties, units, a lease and a work order
  * so every menu has something to show.

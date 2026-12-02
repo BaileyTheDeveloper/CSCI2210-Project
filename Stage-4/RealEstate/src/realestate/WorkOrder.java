@@ -1,3 +1,5 @@
+package realestate;
+
 import java.util.Date;
 
 public class WorkOrder {

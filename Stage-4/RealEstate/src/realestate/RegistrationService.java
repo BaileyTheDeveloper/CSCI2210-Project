@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Creates new user accounts with generated IDs and adds them to the user manager.
  */

@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Represents a user who performs maintenance work.
  * Which work orders are assigned to this person is tracked by PropertyManager.

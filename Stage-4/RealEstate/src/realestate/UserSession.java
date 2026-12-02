@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Tracks the active state for one logged-in user.
  */

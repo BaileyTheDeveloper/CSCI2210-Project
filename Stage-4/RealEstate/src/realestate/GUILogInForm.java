@@ -156,6 +156,12 @@ public class GUILogInForm extends javax.swing.JFrame {
                     new GUIAdminMenu(session, this).setVisible(true);
                     setVisible(false);
                     break;
+                case MAINTENANCE_SUCCESS:
+                    PasswordField.setText("");
+                    new GuiMaintenanceMenu(session, this, session.maintenanceWorkOrders(),
+                            session.maintenanceStaff()).setVisible(true);
+                    setVisible(false);
+                    break;
                 case INVALID_CREDENTIALS:
                     javax.swing.JOptionPane.showMessageDialog(this, "Invalid email or password.");
                     break;

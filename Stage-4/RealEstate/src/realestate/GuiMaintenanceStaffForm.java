@@ -7,7 +7,7 @@ import java.util.Objects;
 /**
  * GUI form for viewing or creating a MaintenanceStaff account.
  */
-public class GUIMaintenanceStaffForm extends JFrame {
+public class GuiMaintenanceStaffForm extends JFrame {
 
     private JFrame parentMenu;
     private MaintenanceStaff staff;
@@ -25,14 +25,14 @@ public class GUIMaintenanceStaffForm extends JFrame {
     /**
      * No-arg constructor for standalone previewing or creating a new MaintenanceStaff member.
      */
-    public GUIMaintenanceStaffForm() {
+    public GuiMaintenanceStaffForm() {
         initComponents();
     }
 
     /**
      * Constructor to view an existing MaintenanceStaff profile and return to a parent menu.
      */
-    public GUIMaintenanceStaffForm(MaintenanceStaff staff, JFrame parentMenu) {
+    public GuiMaintenanceStaffForm(MaintenanceStaff staff, JFrame parentMenu) {
         this();
         this.staff = Objects.requireNonNull(staff);
         this.parentMenu = parentMenu;
@@ -144,6 +144,6 @@ public class GUIMaintenanceStaffForm extends JFrame {
     }
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> new GUIMaintenanceStaffForm().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new GuiMaintenanceStaffForm().setVisible(true));
     }
 }

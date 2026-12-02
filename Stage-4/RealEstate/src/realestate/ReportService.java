@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Builds financial reports from the payments received on managed properties.
  */

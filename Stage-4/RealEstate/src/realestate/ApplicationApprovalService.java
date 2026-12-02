@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Carries out an admin's decision on an application, including the tenant and lease changes
  * that follow an approval.

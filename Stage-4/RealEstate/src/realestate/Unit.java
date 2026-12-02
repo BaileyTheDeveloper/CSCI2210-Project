@@ -1,3 +1,5 @@
+package realestate;
+
 public class Unit {
     private String unitId;
     private String unitNumber;

@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Represents a user with administrative responsibilities.
  */

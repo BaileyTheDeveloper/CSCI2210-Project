@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Represents a user who owns rental properties.
  * Which properties an owner has is tracked by PropertyManager.

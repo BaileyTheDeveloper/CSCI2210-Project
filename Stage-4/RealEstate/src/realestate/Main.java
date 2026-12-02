@@ -1,5 +1,6 @@
+package realestate;
+
 import java.util.Scanner;
-import realestate.GUILogInForm;
 
 /**
  * Starts the real estate management command-line application.

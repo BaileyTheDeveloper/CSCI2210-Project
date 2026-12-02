@@ -1,6 +1,7 @@
+package realestate;
+
 import java.util.List;
 import java.util.Scanner;
-import realestate.GuiPropertyService;
 
 /**
  * Lets an admin add, update, list, and remove properties and units, as well as assign properties to owners.

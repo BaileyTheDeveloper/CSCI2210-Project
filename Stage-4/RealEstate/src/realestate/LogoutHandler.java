@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Ends a user's active session.
  */

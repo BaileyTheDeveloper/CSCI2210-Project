@@ -1,3 +1,5 @@
+package realestate;
+
 /**
  * Checks login credentials and creates a session for a valid user.
  */
