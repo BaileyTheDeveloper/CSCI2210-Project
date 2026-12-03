@@ -18,6 +18,7 @@ public class GUIPropertyMenu extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         TitleLabel = new javax.swing.JLabel();
         AddPropertyBtn = new javax.swing.JButton();
         UpdatePropertyBtn = new javax.swing.JButton();
@@ -40,22 +41,31 @@ public class GUIPropertyMenu extends javax.swing.JFrame {
         TitleLabel.setFont(new java.awt.Font("Arial", 0, 30)); // NOI18N
         TitleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         TitleLabel.setText("Property Management");
+
         AddPropertyBtn.setText("Add property");
         AddPropertyBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         UpdatePropertyBtn.setText("Update property address / type");
         UpdatePropertyBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         DeletePropertyBtn.setText("Delete property");
         DeletePropertyBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         AddUnitBtn.setText("Add unit");
         AddUnitBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         UpdateRentBtn.setText("Update unit rent");
         UpdateRentBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         DeleteUnitBtn.setText("Delete unit");
         DeleteUnitBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         ListBtn.setText("List properties and units");
         ListBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         AssignOwnerBtn.setText("Assign property to an owner");
         AssignOwnerBtn.addActionListener(this::PropertyOptionActionPerformed);
+
         BackBtn.setText("Back");
         BackBtn.addActionListener(this::BackBtnActionPerformed);
 
@@ -103,6 +113,7 @@ public class GUIPropertyMenu extends javax.swing.JFrame {
                 .addComponent(BackBtn)
                 .addGap(25, 25, 25))
         );
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 

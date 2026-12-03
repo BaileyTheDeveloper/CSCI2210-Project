@@ -61,6 +61,7 @@ public class GUIPropertyListForm extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        PropertyTable.setToolTipText("");
         jScrollPane1.setViewportView(PropertyTable);
 
         OwnerTable.setModel(new javax.swing.table.DefaultTableModel(

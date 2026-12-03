@@ -95,6 +95,20 @@ public class GUIAdminMenu extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void AdminOptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminOptionActionPerformed
+        if (evt.getSource() == AccountsBtn) {
+            if (session == null) {
+                javax.swing.JOptionPane.showMessageDialog(this, "No session is connected. Run the project and log in first.");
+                return;
+            }
+            try {
+                new GUIUserMenu(session.users(), this).setVisible(true);
+                setVisible(false);
+            } catch (IllegalStateException ex) {
+                javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "User management",
+                        javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+            return;
+        }
         javax.swing.JOptionPane.showMessageDialog(this,
                 evt.getActionCommand() + " is not connected yet.");
     }//GEN-LAST:event_AdminOptionActionPerformed

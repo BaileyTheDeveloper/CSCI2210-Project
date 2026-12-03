@@ -14,6 +14,8 @@ public interface GUISession {
 
     GUIPropertyService properties();
 
+    GUIUserService users();
+
     MaintenanceStaff maintenanceStaff();
 
     WorkOrderManager maintenanceWorkOrders();

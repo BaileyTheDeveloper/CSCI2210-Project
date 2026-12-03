@@ -215,6 +215,15 @@ public class MainMenu implements Menu, GUISession {
     }
 
     @Override
+    public GUIUserService users() {
+        if (currentSession == null || !sessionManager.validateSession(currentSession.getSessionId())
+                || !(userManager.findUserById(currentSession.getUserId()) instanceof AdminUser)) {
+            throw new IllegalStateException("An active admin session is required.");
+        }
+        return new GUIUserService(userManager, registrationService, currentSession.getUserId());
+    }
+
+    @Override
     public MaintenanceStaff maintenanceStaff() {
         if (currentSession != null && sessionManager.validateSession(currentSession.getSessionId())) {
             User user = userManager.findUserById(currentSession.getUserId());

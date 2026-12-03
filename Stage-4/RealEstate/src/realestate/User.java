@@ -5,10 +5,10 @@ package realestate;
  */
 public class User {
     private final String userId;
-    private final String name;
-    private final String email;
-    private final String phoneNumber;
-    private final String password;
+    private String name;
+    private String email;
+    private String phoneNumber;
+    private String password;
     private boolean isActive;
 
     public User(String userId, String name, String email, String phoneNumber, String password) {
@@ -74,6 +74,13 @@ public class User {
      */
     String getPassword() {
         return password;
+    }
+
+    void updateAccount(String name, String email, String phoneNumber, String password) {
+        this.name = name;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.password = password;
     }
 
     public boolean isActive() {
