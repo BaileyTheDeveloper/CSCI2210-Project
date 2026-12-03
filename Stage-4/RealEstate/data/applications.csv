@@ -1,0 +1,3 @@
+applicationId,applicantId,unitId,status,submissionDate,adminComments,reviewDate,reviewedByAdminId
+APP-USER3-UNIT1,USER3,UNIT1,Approved,2026-12-03T01:12:11.907Z,,2026-12-03T01:12:11.907Z,ADMIN1
+APP-USER4-UNIT2,USER4,UNIT2,Submitted,2026-12-03T01:12:11.945Z,,,
