@@ -11,7 +11,7 @@ package realestate;
 public class GUILogInForm extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUILogInForm.class.getName());
-    private GuiSession session;
+    private GUISession session;
 
     /**
      * Creates new form GUILogInForm
@@ -22,7 +22,7 @@ public class GUILogInForm extends javax.swing.JFrame {
         BlankPasswordLabel.setVisible(false);
     }
 
-    public GUILogInForm(GuiSession session) {
+    public GUILogInForm(GUISession session) {
         this();
         this.session = java.util.Objects.requireNonNull(session);
     }
@@ -149,7 +149,7 @@ public class GUILogInForm extends javax.swing.JFrame {
                         "Run the project to connect the login form to the application.");
                 return;
             }
-            GuiSession.LoginResult result = session.login(email, new String(password));
+            GUISession.LoginResult result = session.login(email, new String(password));
             switch (result) {
                 case SUCCESS:
                     PasswordField.setText("");
@@ -158,7 +158,7 @@ public class GUILogInForm extends javax.swing.JFrame {
                     break;
                 case MAINTENANCE_SUCCESS:
                     PasswordField.setText("");
-                    new GuiMaintenanceMenu(session, this, session.maintenanceWorkOrders(),
+                    new GUIMaintenanceMenu(session, this, session.maintenanceWorkOrders(),
                             session.maintenanceStaff()).setVisible(true);
                     setVisible(false);
                     break;

@@ -43,6 +43,10 @@ public class ApplicationManager {
         return new ArrayList<>(applications.values());
     }
 
+    public void restoreApplication(Application application) {
+        applications.put(application.getApplicationID(), application);
+    }
+
     public List<Application> getApplicationsAwaitingReview() {
         List<Application> results = new ArrayList<>();
         for (Application app : applications.values()) {

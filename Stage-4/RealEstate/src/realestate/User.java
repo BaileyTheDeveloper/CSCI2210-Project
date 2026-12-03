@@ -69,6 +69,13 @@ public class User {
         return this.password.equals(password);
     }
 
+    /**
+     * Gives the stored password to the CSV data store. Not for display.
+     */
+    String getPassword() {
+        return password;
+    }
+
     public boolean isActive() {
         return isActive;
     }

@@ -23,52 +23,53 @@
     <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
   </AuxValues>
+
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-        <Group type="102" attributes="0">
-          <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
-          <Group type="103" groupAlignment="0" attributes="0">
-            <Component id="TitleLabel" pref="340" max="32767" attributes="0"/>
-            <Component id="AddPropertyBtn" max="32767" attributes="0"/>
-            <Component id="UpdatePropertyBtn" max="32767" attributes="0"/>
-            <Component id="DeletePropertyBtn" max="32767" attributes="0"/>
-            <Component id="AddUnitBtn" max="32767" attributes="0"/>
-            <Component id="UpdateRentBtn" max="32767" attributes="0"/>
-            <Component id="DeleteUnitBtn" max="32767" attributes="0"/>
-            <Component id="ListBtn" max="32767" attributes="0"/>
-            <Component id="AssignOwnerBtn" max="32767" attributes="0"/>
-            <Component id="BackBtn" max="32767" attributes="0"/>
+          <Group type="102" attributes="0">
+              <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="TitleLabel" pref="340" max="32767" attributes="0"/>
+                  <Component id="AddPropertyBtn" max="32767" attributes="0"/>
+                  <Component id="UpdatePropertyBtn" max="32767" attributes="0"/>
+                  <Component id="DeletePropertyBtn" max="32767" attributes="0"/>
+                  <Component id="AddUnitBtn" max="32767" attributes="0"/>
+                  <Component id="UpdateRentBtn" max="32767" attributes="0"/>
+                  <Component id="DeleteUnitBtn" max="32767" attributes="0"/>
+                  <Component id="ListBtn" max="32767" attributes="0"/>
+                  <Component id="AssignOwnerBtn" max="32767" attributes="0"/>
+                  <Component id="BackBtn" max="32767" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
           </Group>
-          <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
-        </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-        <Group type="102" alignment="0" attributes="0">
-          <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-          <Component id="TitleLabel" min="-2" max="-2" attributes="0"/>
-          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-          <Component id="AddPropertyBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="UpdatePropertyBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="DeletePropertyBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="AddUnitBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="UpdateRentBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="DeleteUnitBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="ListBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="AssignOwnerBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-          <Component id="BackBtn" min="-2" max="-2" attributes="0"/>
-          <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-        </Group>
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+              <Component id="TitleLabel" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+              <Component id="AddPropertyBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="UpdatePropertyBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="DeletePropertyBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="AddUnitBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="UpdateRentBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="DeleteUnitBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="ListBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="AssignOwnerBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="BackBtn" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+          </Group>
       </Group>
     </DimensionLayout>
   </Layout>
@@ -83,40 +84,76 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="AddPropertyBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Add property"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Add property"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="UpdatePropertyBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Update property address / type"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Update property address / type"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="DeletePropertyBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Delete property"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Delete property"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="AddUnitBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Add unit"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Add unit"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="UpdateRentBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Update unit rent"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Update unit rent"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="DeleteUnitBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Delete unit"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Delete unit"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="ListBtn">
-      <Properties><Property name="text" type="java.lang.String" value="List properties and units"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="List properties and units"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="AssignOwnerBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Assign property to an owner"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Assign property to an owner"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PropertyOptionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="BackBtn">
-      <Properties><Property name="text" type="java.lang.String" value="Back"/></Properties>
-      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BackBtnActionPerformed"/></Events>
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Back"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BackBtnActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

@@ -57,6 +57,22 @@ public class LeaseManager {
         return new ArrayList<>(payments);
     }
 
+    public List<Lease> getLeases() {
+        return new ArrayList<>(leases);
+    }
+
+    public void restoreLease(Lease lease) {
+        leases.add(lease);
+    }
+
+    /**
+     * Adds a saved payment and keeps new invoice numbers from reusing its number.
+     */
+    public void restorePayment(Payment payment) {
+        payments.add(payment);
+        nextInvoiceId = Math.max(nextInvoiceId, Ids.numericSuffix(payment.getInvoiceId()) + 1);
+    }
+
     public List<Payment> getPaymentsForLease(String leaseId) {
         List<Payment> results = new ArrayList<>();
         for (Payment payment : payments) {

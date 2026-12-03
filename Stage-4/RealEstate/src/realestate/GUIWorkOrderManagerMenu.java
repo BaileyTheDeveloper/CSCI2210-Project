@@ -15,7 +15,7 @@ public class GUIWorkOrderManagerMenu extends JFrame {
     private JFrame parentMenu;
 
     // UI Components
-    private JTextArea displayArea;
+    private JTable orderTable;
     private JComboBox<String> filterTypeDropdown;
     private JTextField filterValueField;
     private JComboBox<String> orderTypeDropdown;
@@ -87,10 +87,8 @@ public class GUIWorkOrderManagerMenu extends JFrame {
 
         centerPanel.add(filterPanel, BorderLayout.NORTH);
 
-        displayArea = new JTextArea();
-        displayArea.setEditable(false);
-        displayArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
-        JScrollPane scrollPane = new JScrollPane(displayArea);
+        orderTable = GUITables.createTable(WorkOrderManager.TABLE_COLUMNS, List.of());
+        JScrollPane scrollPane = GUITables.scroll(orderTable);
         scrollPane.setBorder(BorderFactory.createTitledBorder("Work Orders & Inspections"));
         centerPanel.add(scrollPane, BorderLayout.CENTER);
 
@@ -141,20 +139,13 @@ public class GUIWorkOrderManagerMenu extends JFrame {
     }
 
     private void refreshOrderList(List<WorkOrder> orders) {
-        if (workOrderManager == null) {
-            displayArea.setText("No WorkOrderManager connected. Run the project and log in first.");
-            return;
+        List<String[]> rows = new java.util.ArrayList<>();
+        if (workOrderManager != null) {
+            for (WorkOrder order : orders) {
+                rows.add(workOrderManager.tableRow(order));
+            }
         }
-        if (orders.isEmpty()) {
-            displayArea.setText("No matching work orders found.");
-            return;
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (WorkOrder order : orders) {
-            sb.append(workOrderManager.describe(order)).append("\n");
-        }
-        displayArea.setText(sb.toString());
+        GUITables.setRows(orderTable, WorkOrderManager.TABLE_COLUMNS, rows);
     }
 
     private void handleFilter() {

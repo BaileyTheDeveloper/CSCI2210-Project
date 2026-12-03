@@ -44,6 +44,29 @@ public class PropertyManager {
         return new ArrayList<>(managedProperties.values());
     }
 
+    /**
+     * Adds a saved property and keeps new property IDs from reusing its number.
+     */
+    public void restoreProperty(Property property) {
+        managedProperties.put(property.getPropertyId(), property);
+        nextPropertyId = Math.max(nextPropertyId, Ids.numericSuffix(property.getPropertyId()) + 1);
+    }
+
+    /**
+     * Adds a saved unit to its property and keeps new unit IDs from reusing its number.
+     *
+     * @return false if the unit's property does not exist
+     */
+    public boolean restoreUnit(Unit unit) {
+        Property property = findProperty(unit.getPropertyId());
+        if (property == null) {
+            return false;
+        }
+        property.addUnit(unit);
+        nextUnitId = Math.max(nextUnitId, Ids.numericSuffix(unit.getUnitId()) + 1);
+        return true;
+    }
+
     public boolean removeProperty(String propertyId) {
         Property property = findProperty(propertyId);
         return property != null && managedProperties.remove(property.getPropertyId()) != null;

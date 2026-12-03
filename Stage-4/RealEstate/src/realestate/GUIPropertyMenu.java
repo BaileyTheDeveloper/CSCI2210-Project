@@ -2,14 +2,14 @@ package realestate;
 
 public class GUIPropertyMenu extends javax.swing.JFrame {
 
-    private GuiPropertyService properties;
+    private GUIPropertyService properties;
     private GUIAdminMenu adminMenu;
 
     public GUIPropertyMenu() {
         initComponents();
     }
 
-    public GUIPropertyMenu(GuiPropertyService properties, GUIAdminMenu adminMenu) {
+    public GUIPropertyMenu(GUIPropertyService properties, GUIAdminMenu adminMenu) {
         this();
         this.properties = java.util.Objects.requireNonNull(properties);
         this.adminMenu = java.util.Objects.requireNonNull(adminMenu);
@@ -115,12 +115,7 @@ public class GUIPropertyMenu extends javax.swing.JFrame {
 
         Object source = evt.getSource();
         if (source == ListBtn) {
-            javax.swing.JTextArea text = new javax.swing.JTextArea(
-                    properties.listProperties() + "\nOwners:\n" + properties.listOwners(), 20, 60);
-            text.setEditable(false);
-            text.setCaretPosition(0);
-            javax.swing.JOptionPane.showMessageDialog(this, new javax.swing.JScrollPane(text),
-                    "Properties and units", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            new GUIPropertyListForm(properties).setVisible(true);
         } else if (source == AddPropertyBtn) {
             String[] values = prompt("Add property", "Address", "Dwelling type");
             if (values != null) perform(() -> properties.addProperty(values[0], values[1]));

@@ -29,6 +29,22 @@ public class WorkOrderManager {
                 order.getUnitId(), order.getStatus(), order.getDescription(), contractorName);
     }
 
+    public static final String[] TABLE_COLUMNS = {"Order ID", "Type", "Unit", "Status", "Description",
+        "Assigned To"};
+
+    /**
+     * Returns the cells of one table row for the order, matching TABLE_COLUMNS.
+     */
+    public String[] tableRow(WorkOrder order) {
+        String contractorId = order instanceof ManagerWorkOrder
+                ? ((ManagerWorkOrder) order).getAssignedContractorId() : null;
+        User contractor = contractorId == null ? null : userManager.findUserById(contractorId);
+        String contractorName = contractorId == null ? "nobody"
+                : contractor == null ? "Unknown person" : contractor.getName();
+        return new String[]{order.getOrderId(), order instanceof Inspection ? "Inspection" : "Work order",
+            order.getUnitId(), order.getStatus(), order.getDescription(), contractorName};
+    }
+
     public WorkOrder createWorkOrder(String unitId, String description) {
         WorkOrder order = new ManagerWorkOrder("WO" + nextWorkOrderId++, unitId, description, 0.0);
         workOrders.put(order.getOrderId(), order);
@@ -55,6 +71,14 @@ public class WorkOrderManager {
 
     public List<WorkOrder> getWorkOrders() {
         return new ArrayList<>(workOrders.values());
+    }
+
+    /**
+     * Adds a saved work order and keeps new order IDs from reusing its number.
+     */
+    public void restoreWorkOrder(WorkOrder order) {
+        workOrders.put(order.getOrderId(), order);
+        nextWorkOrderId = Math.max(nextWorkOrderId, Ids.numericSuffix(order.getOrderId()) + 1);
     }
 
     public List<WorkOrder> getWorkOrdersForUnit(String unitId) {

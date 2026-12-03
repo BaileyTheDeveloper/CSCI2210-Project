@@ -21,6 +21,14 @@ public class WorkOrder {
         this.status = newStatus;
     }
 
+    /**
+     * Restores the status and creation date of a work order that was saved earlier.
+     */
+    public void restoreState(String status, Date dateCreated) {
+        this.status = status;
+        this.dateCreated = dateCreated;
+    }
+
     // Getters and Setters
     public String getOrderId() { return orderId; }
     public String getUnitId() { return unitId; }

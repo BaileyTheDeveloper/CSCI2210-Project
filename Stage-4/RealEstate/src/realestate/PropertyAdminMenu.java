@@ -6,7 +6,7 @@ import java.util.Scanner;
 /**
  * Lets an admin add, update, list, and remove properties and units, as well as assign properties to owners.
  */
-public class PropertyAdminMenu implements Menu, GuiPropertyService {
+public class PropertyAdminMenu implements Menu, GUIPropertyService {
     private final Scanner scanner;
     private final PropertyManager propertyManager;
     private final UserManager userManager;
@@ -143,6 +143,41 @@ public class PropertyAdminMenu implements Menu, GuiPropertyService {
             }
         }
         return result.toString();
+    }
+
+    @Override
+    public List<String[]> propertyRows() {
+        List<String[]> rows = new java.util.ArrayList<>();
+        for (Property property : propertyManager.getProperties()) {
+            String ownerId = property.getOwnerId();
+            User owner = ownerId == null ? null : userManager.findUserById(ownerId);
+            String ownerName = ownerId == null ? "none"
+                    : owner instanceof Owner ? owner.getName() : "Unknown owner";
+            List<Unit> units = new java.util.ArrayList<>(property.getUnits());
+            if (units.isEmpty()) {
+                rows.add(new String[]{property.getPropertyId(), property.getAddress(),
+                    property.getDwellingType(), ownerName, "", "", "", "", "", ""});
+            }
+            for (Unit unit : units) {
+                rows.add(new String[]{property.getPropertyId(), property.getAddress(),
+                    property.getDwellingType(), ownerName, unit.getUnitId(), unit.getUnitNumber(),
+                    String.format("$%,.2f", unit.getRentAmount()), String.valueOf(unit.getBedrooms()),
+                    String.valueOf(unit.getBathrooms()), unit.isVacant() ? "Vacant" : "Occupied"});
+            }
+        }
+        return rows;
+    }
+
+    @Override
+    public List<String[]> ownerRows() {
+        List<String[]> rows = new java.util.ArrayList<>();
+        for (User user : userManager.getUsers()) {
+            if (user instanceof Owner) {
+                rows.add(new String[]{user.getUserId(), user.getName(), user.getEmail(),
+                    user.getPhoneNumber()});
+            }
+        }
+        return rows;
     }
 
     private void assignOwner() {

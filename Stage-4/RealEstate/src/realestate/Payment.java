@@ -15,6 +15,14 @@ public class Payment extends Invoice {
         this.markAsPaid(); // A payment implies completion of the invoice terms
     }
 
+    /**
+     * Recreates a payment that was saved earlier, keeping its original payment date.
+     */
+    public Payment(Invoice invoice, String paymentMethod, String transactionReference, Date paymentDate) {
+        this(invoice, paymentMethod, transactionReference);
+        this.paymentDate = paymentDate;
+    }
+
     public String getPaymentMethod() { return paymentMethod; }
     public Date getPaymentDate() { return paymentDate; }
     public String getTransactionReference() { return transactionReference; }

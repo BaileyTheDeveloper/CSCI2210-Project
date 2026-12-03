@@ -33,6 +33,14 @@ public class ManagerWorkOrder extends WorkOrder {
         return "COMPLETED".equals(getStatus());
     }
 
+    /**
+     * Restores the contractor and approval of a work order that was saved earlier.
+     */
+    public void restoreAssignment(String contractorId, boolean approved) {
+        this.assignedContractorId = contractorId;
+        this.isManagerApproved = approved;
+    }
+
     public double getApprovedBudget() { return approvedBudget; }
     public String getAssignedContractorId() { return assignedContractorId; }
     public boolean isApproved() { return isManagerApproved; }

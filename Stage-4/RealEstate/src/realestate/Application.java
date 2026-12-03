@@ -46,6 +46,22 @@ public class Application {
         return unitId;
     }
 
+    public Date getSubmissionDate() {
+        return submissionDate;
+    }
+
+    public String getAdminComments() {
+        return adminComments;
+    }
+
+    public Date getReviewDate() {
+        return reviewDate;
+    }
+
+    public String getReviewedByAdminID() {
+        return reviewedByAdminID;
+    }
+
     public void setApplicantAndUnit(String applicantId, String unitId) {
         this.applicantId = applicantId;
         this.unitId = unitId;

@@ -5,14 +5,14 @@ package realestate;
  */
 public class GUIAdminMenu extends javax.swing.JFrame {
 
-    private GuiSession session;
+    private GUISession session;
     private GUILogInForm loginForm;
 
     public GUIAdminMenu() {
         initComponents();
     }
 
-    public GUIAdminMenu(GuiSession session, GUILogInForm loginForm) {
+    public GUIAdminMenu(GUISession session, GUILogInForm loginForm) {
         this();
         this.session = java.util.Objects.requireNonNull(session);
         this.loginForm = java.util.Objects.requireNonNull(loginForm);

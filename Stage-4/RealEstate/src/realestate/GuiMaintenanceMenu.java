@@ -8,16 +8,19 @@ import java.util.Objects;
 /**
  * Maintenance menu form. Lets maintenance staff view and update the work orders assigned to them.
  */
-public class GuiMaintenanceMenu extends JFrame {
+public class GUIMaintenanceMenu extends JFrame {
 
-    private GuiSession session;
+    private GUISession session;
     private GUILogInForm loginForm;
     private WorkOrderManager workOrderManager;
     private MaintenanceStaff staff;
 
+    private static final String[] COLUMNS = {"Order ID", "Type", "Unit", "Status", "Description",
+        "Inspector Notes", "Checklist"};
+
     // UI Components
     private JLabel headerLabel;
-    private JTextArea workOrderDisplayArea;
+    private JTable workOrderTable;
     private JComboBox<String> orderIdDropdown;
     private JComboBox<String> statusDropdown;
     private JTextField notesField;
@@ -27,14 +30,14 @@ public class GuiMaintenanceMenu extends JFrame {
     /**
      * No-arg constructor for standalone previewing (matches GUIAdminMenu).
      */
-    public GuiMaintenanceMenu() {
+    public GUIMaintenanceMenu() {
         initComponents();
     }
 
     /**
      * Main constructor called by GUILogInForm upon maintenance staff login.
      */
-    public GuiMaintenanceMenu(GuiSession session, GUILogInForm loginForm,
+    public GUIMaintenanceMenu(GUISession session, GUILogInForm loginForm,
                               WorkOrderManager workOrderManager, MaintenanceStaff staff) {
         this();
         this.session = Objects.requireNonNull(session);
@@ -68,10 +71,8 @@ public class GuiMaintenanceMenu extends JFrame {
         add(topPanel, BorderLayout.NORTH);
 
         // --- CENTER PANEL: Work Order Display ---
-        workOrderDisplayArea = new JTextArea();
-        workOrderDisplayArea.setEditable(false);
-        workOrderDisplayArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
-        JScrollPane scrollPane = new JScrollPane(workOrderDisplayArea);
+        workOrderTable = GUITables.createTable(COLUMNS, List.of());
+        JScrollPane scrollPane = GUITables.scroll(workOrderTable);
         scrollPane.setBorder(BorderFactory.createTitledBorder("My Assigned Work Orders"));
         add(scrollPane, BorderLayout.CENTER);
 
@@ -128,37 +129,24 @@ public class GuiMaintenanceMenu extends JFrame {
     }
 
     private void refreshWorkOrders() {
-        if (workOrderManager == null || staff == null) {
-            workOrderDisplayArea.setText("No session is connected. Run the project and log in first.");
-            return;
-        }
-
-        workOrderDisplayArea.setText("");
         orderIdDropdown.removeAllItems();
+        List<String[]> rows = new java.util.ArrayList<>();
 
-        List<WorkOrder> orders = workOrderManager.getWorkOrdersAssignedTo(staff.getUserId());
-        if (orders.isEmpty()) {
-            workOrderDisplayArea.setText("No work orders are assigned to you.");
-            return;
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (WorkOrder order : orders) {
-            orderIdDropdown.addItem(order.getOrderId());
-            sb.append(workOrderManager.describe(order)).append("\n");
-
-            if (order instanceof Inspection) {
-                Inspection insp = (Inspection) order;
-                sb.append("    Notes: ")
-                  .append(insp.getInspectorNotes() == null ? "None" : insp.getInspectorNotes())
-                  .append("\n");
-                sb.append("    Checklist items: ")
-                  .append(insp.getChecklist())
-                  .append("\n");
+        if (workOrderManager != null && staff != null) {
+            for (WorkOrder order : workOrderManager.getWorkOrdersAssignedTo(staff.getUserId())) {
+                orderIdDropdown.addItem(order.getOrderId());
+                String[] base = workOrderManager.tableRow(order);
+                String notes = "";
+                String checklist = "";
+                if (order instanceof Inspection) {
+                    Inspection insp = (Inspection) order;
+                    notes = insp.getInspectorNotes() == null ? "None" : insp.getInspectorNotes();
+                    checklist = insp.getChecklist().toString();
+                }
+                rows.add(new String[]{base[0], base[1], base[2], base[3], base[4], notes, checklist});
             }
-            sb.append("--------------------------------------------------\n");
         }
-        workOrderDisplayArea.setText(sb.toString());
+        GUITables.setRows(workOrderTable, COLUMNS, rows);
     }
 
     private void handleUpdateStatus() {
@@ -240,6 +228,6 @@ public class GuiMaintenanceMenu extends JFrame {
     }
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> new GuiMaintenanceMenu().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new GUIMaintenanceMenu().setVisible(true));
     }
 }

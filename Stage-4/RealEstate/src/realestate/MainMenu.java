@@ -1,12 +1,14 @@
 package realestate;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Scanner;
 
 /**
  * Shows the start-up menu: log in, register as an applicant, log out and exit.
  * After a login it opens the menu that matches the user's role.
  */
-public class MainMenu implements Menu, GuiSession {
+public class MainMenu implements Menu, GUISession {
     private final Scanner scanner;
     private final UserManager userManager;
     private final SessionManager sessionManager;
@@ -19,10 +21,19 @@ public class MainMenu implements Menu, GuiSession {
     private final ReportService reportService;
     private final LoginHandler loginHandler;
     private final LogoutHandler logoutHandler;
+    private final DataStore dataStore;
     private boolean running;
     private UserSession currentSession;
 
     public MainMenu(Scanner scanner) {
+        this(scanner, Paths.get("data"));
+    }
+
+    /**
+     * Creates the menu with its data kept as CSV files in the given folder. If the folder has no
+     * saved data yet, the sample data is loaded and saved there.
+     */
+    public MainMenu(Scanner scanner, Path dataDirectory) {
         this.scanner = scanner;
         this.userManager = new UserManager();
         this.sessionManager = new SessionManager();
@@ -38,8 +49,26 @@ public class MainMenu implements Menu, GuiSession {
         this.logoutHandler = new LogoutHandler(sessionManager);
         this.running = true;
 
-        new SampleData(userManager, registrationService, propertyManager, applicationManager,
-                approvalService, leaseManager, workOrderManager).load();
+        this.dataStore = new DataStore(dataDirectory, userManager, propertyManager,
+                applicationManager, leaseManager, workOrderManager);
+        if (dataStore.hasData()) {
+            dataStore.load();
+        } else {
+            new SampleData(userManager, registrationService, propertyManager, applicationManager,
+                    approvalService, leaseManager, workOrderManager).load();
+            save();
+        }
+    }
+
+    /**
+     * Writes all data to the CSV files. Failures are reported but do not stop the program.
+     */
+    public void save() {
+        try {
+            dataStore.save();
+        } catch (RuntimeException e) {
+            System.err.println("Warning: " + e.getMessage());
+        }
     }
 
     @Override
@@ -142,28 +171,28 @@ public class MainMenu implements Menu, GuiSession {
     }
 
     @Override
-    public GuiSession.LoginResult login(String email, String password) {
+    public GUISession.LoginResult login(String email, String password) {
         if (currentSession != null && sessionManager.validateSession(currentSession.getSessionId())) {
-            return GuiSession.LoginResult.ALREADY_LOGGED_IN;
+            return GUISession.LoginResult.ALREADY_LOGGED_IN;
         }
 
         UserSession session = loginHandler.executeLogin(email, password);
         if (session == null) {
-            return GuiSession.LoginResult.INVALID_CREDENTIALS;
+            return GUISession.LoginResult.INVALID_CREDENTIALS;
         }
         User user = userManager.findUserById(session.getUserId());
         if (user instanceof AdminUser) {
             currentSession = session;
-            return GuiSession.LoginResult.SUCCESS;
+            return GUISession.LoginResult.SUCCESS;
         }
         if (user instanceof MaintenanceStaff) {
             currentSession = session;
-            return GuiSession.LoginResult.MAINTENANCE_SUCCESS;
+            return GUISession.LoginResult.MAINTENANCE_SUCCESS;
         }
         if (!logoutHandler.executeLogout(session.getSessionId())) {
             throw new IllegalStateException("Could not close the unsupported user's session.");
         }
-        return GuiSession.LoginResult.UNSUPPORTED_ROLE;
+        return GUISession.LoginResult.UNSUPPORTED_ROLE;
     }
 
     @Override
@@ -172,11 +201,12 @@ public class MainMenu implements Menu, GuiSession {
             return false;
         }
         currentSession = null;
+        save();
         return true;
     }
 
     @Override
-    public GuiPropertyService properties() {
+    public GUIPropertyService properties() {
         if (currentSession == null || !sessionManager.validateSession(currentSession.getSessionId())
                 || !(userManager.findUserById(currentSession.getUserId()) instanceof AdminUser)) {
             throw new IllegalStateException("An active admin session is required.");

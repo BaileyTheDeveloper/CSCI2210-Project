@@ -16,6 +16,9 @@ public class RegistrationService {
         if (hasBlank(name, email, phoneNumber, password) || userManager.findUserByEmail(email) != null) {
             return false;
         }
+        while (applicantIdInUse("APP" + nextApplicantId)) {
+            nextApplicantId++;
+        }
         String applicantId = "APP" + nextApplicantId;
         Applicant applicant = new Applicant(nextFreeUserId(), name, email, phoneNumber, password, applicantId);
         if (!userManager.addUser(applicant)) {
@@ -40,6 +43,16 @@ public class RegistrationService {
         }
         User staff = new MaintenanceStaff(nextFreeUserId(), name, email, phoneNumber, password, specialty);
         return userManager.addUser(staff) ? staff : null;
+    }
+
+    private boolean applicantIdInUse(String applicantId) {
+        for (User user : userManager.getUsers()) {
+            if (user instanceof Applicant && applicantId.equalsIgnoreCase(((Applicant) user).getApplicantID())
+                    || user instanceof Tenant && applicantId.equalsIgnoreCase(((Tenant) user).getTenantId())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean hasBlank(String... fields) {
