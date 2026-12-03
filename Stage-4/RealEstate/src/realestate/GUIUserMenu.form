@@ -96,21 +96,33 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="List all accounts"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ListAcctsBtnActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="EditUserBtn">
       <Properties>
         <Property name="text" type="java.lang.String" value="Edit user"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="EditUserBtnActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="DeleteUserBtn">
       <Properties>
         <Property name="text" type="java.lang.String" value="Delete user"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="DeleteUserBtnActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="UserBackBtn">
       <Properties>
         <Property name="text" type="java.lang.String" value="Back"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="UserBackBtnActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

@@ -19,10 +19,6 @@ public class GUIUserMenu extends javax.swing.JFrame {
      */
     public GUIUserMenu() {
         initComponents();
-        ListAcctsBtn.addActionListener(e -> listAccounts());
-        EditUserBtn.addActionListener(e -> editUser());
-        DeleteUserBtn.addActionListener(e -> deleteUser());
-        UserBackBtn.addActionListener(e -> dispose());
         addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosed(java.awt.event.WindowEvent event) {
@@ -69,12 +65,16 @@ public class GUIUserMenu extends javax.swing.JFrame {
         AddMainBtn.addActionListener(this::AddMainBtnActionPerformed);
 
         ListAcctsBtn.setText("List all accounts");
+        ListAcctsBtn.addActionListener(this::ListAcctsBtnActionPerformed);
 
         EditUserBtn.setText("Edit user");
+        EditUserBtn.addActionListener(this::EditUserBtnActionPerformed);
 
         DeleteUserBtn.setText("Delete user");
+        DeleteUserBtn.addActionListener(this::DeleteUserBtnActionPerformed);
 
         UserBackBtn.setText("Back");
+        UserBackBtn.addActionListener(this::UserBackBtnActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -126,6 +126,22 @@ public class GUIUserMenu extends javax.swing.JFrame {
     private void AddMainBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddMainBtnActionPerformed
         createAccount(true);
     }//GEN-LAST:event_AddMainBtnActionPerformed
+
+    private void DeleteUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteUserBtnActionPerformed
+        deleteUser();
+    }//GEN-LAST:event_DeleteUserBtnActionPerformed
+
+    private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
+        editUser();
+    }//GEN-LAST:event_EditUserBtnActionPerformed
+
+    private void ListAcctsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ListAcctsBtnActionPerformed
+        listAccounts();
+    }//GEN-LAST:event_ListAcctsBtnActionPerformed
+
+    private void UserBackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserBackBtnActionPerformed
+        dispose();
+    }//GEN-LAST:event_UserBackBtnActionPerformed
 
     private boolean connected() {
         if (users != null) {
