@@ -1,0 +1,2 @@
+leaseId,tenantId,unitId,startDate,endDate,monthlyRent,securityDeposit,status
+LEASE-APP-USER3-UNIT1,APP1,UNIT1,2026-12-06T23:55:16.281Z,2027-12-06T23:55:16.281Z,1200.0,1200.0,Active

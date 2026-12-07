@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties><Property name="defaultCloseOperation" type="int" value="0"/><Property name="title" type="java.lang.String" value="Manage properties and units"/></Properties>
+  <SyntheticProperties><SyntheticProperty name="formSizePolicy" type="int" value="1"/><SyntheticProperty name="generateCenter" type="boolean" value="false"/></SyntheticProperties>
+  <Events><EventHandler event="windowClosing" listener="java.awt.event.WindowListener" parameters="java.awt.event.WindowEvent" handler="formWindowClosing"/></Events>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" attributes="0">
+      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/><Group type="103" groupAlignment="0" attributes="0">
+        <Component id="titleLabel" min="-2" max="-2" attributes="0"/>
+        <Component id="dataScroll" pref="500" max="32767" attributes="0"/>
+        <Group type="102" attributes="0">
+          <Component id="propertyLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="propertyField" min="70" pref="120" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="ownerLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="ownerField" min="70" pref="120" max="32767" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <Component id="addressLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="addressField" min="70" pref="120" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="typeLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="typeField" min="70" pref="120" max="32767" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <Component id="addPropertyButton" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="updatePropertyButton" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="deletePropertyButton" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="assignOwnerButton" min="-2" max="-2" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <Component id="unitLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="unitField" min="70" pref="120" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="numberLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="numberField" min="70" pref="120" max="32767" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <Component id="rentLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="rentField" min="70" pref="120" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="bedsLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="bedsField" min="70" pref="120" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="bathsLabel" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="bathsField" min="70" pref="120" max="32767" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <Component id="addUnitButton" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="updateRentButton" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="deleteUnitButton" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Component id="backButton" min="-2" max="-2" attributes="0"/>
+        </Group>
+        <Component id="statusLabel" min="-2" max="-2" attributes="0"/>
+      </Group><EmptySpace min="-2" pref="20" max="-2" attributes="0"/></Group></Group></DimensionLayout>
+    <DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" attributes="0">
+      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+      <Component id="titleLabel" min="-2" max="-2" attributes="0"/>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Component id="dataScroll" min="140" pref="180" max="32767" attributes="0"/>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Group type="103" groupAlignment="3" attributes="0">
+        <Component id="propertyLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="propertyField" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="ownerLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="ownerField" alignment="3" min="-2" max="-2" attributes="0"/>
+      </Group>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Group type="103" groupAlignment="3" attributes="0">
+        <Component id="addressLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="addressField" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="typeLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="typeField" alignment="3" min="-2" max="-2" attributes="0"/>
+      </Group>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Group type="103" groupAlignment="3" attributes="0">
+        <Component id="addPropertyButton" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="updatePropertyButton" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="deletePropertyButton" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="assignOwnerButton" alignment="3" min="-2" max="-2" attributes="0"/>
+      </Group>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Group type="103" groupAlignment="3" attributes="0">
+        <Component id="unitLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="unitField" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="numberLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="numberField" alignment="3" min="-2" max="-2" attributes="0"/>
+      </Group>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Group type="103" groupAlignment="3" attributes="0">
+        <Component id="rentLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="rentField" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="bedsLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="bedsField" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="bathsLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="bathsField" alignment="3" min="-2" max="-2" attributes="0"/>
+      </Group>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Group type="103" groupAlignment="3" attributes="0">
+        <Component id="addUnitButton" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="updateRentButton" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="deleteUnitButton" alignment="3" min="-2" max="-2" attributes="0"/>
+        <Component id="backButton" alignment="3" min="-2" max="-2" attributes="0"/>
+      </Group>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <Component id="statusLabel" min="-2" max="-2" attributes="0"/>
+      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/></Group></Group></DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="titleLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Properties and units (blank update fields keep current values)"/></Properties>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="dataScroll">
+      <AuxValues><AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/></AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents><Component class="javax.swing.JTextArea" name="dataArea"><Properties><Property name="editable" type="boolean" value="false"/><Property name="columns" type="int" value="60"/><Property name="rows" type="int" value="10"/></Properties></Component></SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="propertyLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Property ID"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="propertyField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="ownerLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Owner ID"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="ownerField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="addressLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Address"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="addressField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="typeLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Type"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="typeField">
+    </Component>
+    <Component class="javax.swing.JButton" name="addPropertyButton">
+      <Properties><Property name="text" type="java.lang.String" value="Add property"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addPropertyButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="updatePropertyButton">
+      <Properties><Property name="text" type="java.lang.String" value="Update property"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updatePropertyButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="deletePropertyButton">
+      <Properties><Property name="text" type="java.lang.String" value="Delete property"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="deletePropertyButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="assignOwnerButton">
+      <Properties><Property name="text" type="java.lang.String" value="Assign owner"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="assignOwnerButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="unitLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Unit ID"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="unitField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="numberLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Unit number"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="numberField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="rentLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Rent"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="rentField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="bedsLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Bedrooms"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="bedsField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="bathsLabel">
+      <Properties><Property name="text" type="java.lang.String" value="Bathrooms"/></Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="bathsField">
+    </Component>
+    <Component class="javax.swing.JButton" name="addUnitButton">
+      <Properties><Property name="text" type="java.lang.String" value="Add unit"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addUnitButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="updateRentButton">
+      <Properties><Property name="text" type="java.lang.String" value="Update rent"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateRentButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="deleteUnitButton">
+      <Properties><Property name="text" type="java.lang.String" value="Delete unit"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="deleteUnitButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="backButton">
+      <Properties><Property name="text" type="java.lang.String" value="Back"/></Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="backButtonActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="statusLabel">
+      <Properties><Property name="text" type="java.lang.String" value=" "/></Properties>
+    </Component>
+  </SubComponents>
+</Form>
