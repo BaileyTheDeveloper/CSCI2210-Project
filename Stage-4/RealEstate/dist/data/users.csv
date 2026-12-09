@@ -1,0 +1,6 @@
+type,userId,name,email,phoneNumber,password,active,employeeId,specialty,applicantId,applicantStatus,tenantId,leaseStatus,currentUnitId
+ADMIN,ADMIN1,John Doe,johndoe@realestate.com,555-0100,admin123,true,EMP1,,,,,,
+OWNER,USER1,Jane Doe,janedoe@realestate.com,555-0101,owner123,true,,,,,,,
+MAINTENANCE,USER2,John Smith,johnsmith@realestate.com,555-0102,maint123,true,,Plumbing,,,,,
+TENANT,USER3,Jane Smith,janesmith@realestate.com,555-0103,tenant123,true,,,,,APP1,Active,UNIT1
+APPLICANT,USER4,Andy Applicant,applicant@realestate.com,555-0104,applicant123,true,,,APP2,New,,,

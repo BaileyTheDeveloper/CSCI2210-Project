@@ -1,0 +1,2 @@
+invoiceId,leaseId,amountDue,dueDate,paymentMethod,paymentDate,transactionReference
+INV1,LEASE-APP-USER3-UNIT1,1200.0,2026-12-09T21:46:02.757Z,BANK_TRANSFER,2026-12-09T21:46:02.757Z,TXN1

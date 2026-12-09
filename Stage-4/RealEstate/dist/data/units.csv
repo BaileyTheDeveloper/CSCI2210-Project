@@ -1,0 +1,4 @@
+unitId,propertyId,unitNumber,monthlyRent,vacant,bedrooms,bathrooms
+UNIT2,PROP1,102,1350.0,true,2,2
+UNIT1,PROP1,101,1200.0,false,2,1
+UNIT3,PROP2,A,1800.0,true,3,2
